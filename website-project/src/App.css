@@ -1,0 +1,702 @@
+:root {
+  --sky-blue: #00a8e8;
+  --off-white: #f5f5f7;
+  --stone: #ececef;
+  --muted-blue: #cadbf5;
+  --pastel-blue: #315c91;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background-color: var(--off-white);
+}
+
+h1 {
+  font-size: 3.5rem;
+  font-weight: 555;
+  font-family: "Sora", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ---------------------------------------------------------------------------------------------------- */
+/* [All Pages] Header Style */
+/* ---------------------------------------------------------------------------------------------------- */
+
+.logo {
+  width: 125px;
+  height: auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  font-size: 1.5rem;
+  gap: 19vw;
+  padding: 11px 35px;
+  border-radius: 1px;
+  border-bottom: 2px solid black;
+  margin-bottom: 0px;
+  background-color: #ffffff;
+}
+
+header nav {
+  flex: 2;
+  margin: 1rem;
+}
+
+.main-menu ul {
+  font-family: "Sora", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  gap: 33px;
+  justify-content: space-between;
+  list-style-type: none;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+.main-menu a {
+  display: inline-block;
+  position: relative;
+  text-decoration: none;
+  color: black;
+  white-space: nowrap;
+  transition: 0.25s ease-in-out;
+}
+
+.main-menu a[aria-current="page"] {
+  outline: 3px solid var(--sky-blue);
+  outline-offset: 11px;
+  color: var(--sky-blue);
+  border-radius: 111px;
+}
+
+.main-menu a:hover,
+.main-menu a:focus-visible {
+  text-decoration: underline;
+  transform: translateY(-7px);
+}
+
+/* ---------------------------------------------------------------------------------------------------- */
+/* [All Pages] Footer Style */
+/* ---------------------------------------------------------------------------------------------------- */
+
+.footer {
+  font-family: "Sora";
+  font-weight: 333;
+  box-sizing: border-box;
+  text-align: center;
+  padding: 25px;
+  margin-top: auto;
+  align-items: center;
+  background-color: white;
+}
+
+/* ---------------------------------------------------------------------------------------------------- */
+/* [Home/Index Page] */
+/* ---------------------------------------------------------------------------------------------------- */
+
+#home-card-container {
+  display: grid;
+  padding: 55px 25px;
+  gap: 40px;
+  grid-template-columns: repeat(3, minmax(250px, 1fr));
+  grid-template-rows: repeat(2, minmax(100px, 1fr));
+  grid-template-areas:
+    "greeting greeting about"
+    "skills experience contact";
+}
+
+#greeting {
+  grid-area: greeting;
+}
+#about {
+  grid-area: about;
+}
+#skillset {
+  grid-area: skills;
+}
+#background {
+  grid-area: experience;
+}
+#contact {
+  grid-area: contact;
+}
+
+.home-card {
+  display: flex;
+  flex-direction: column;
+  font-family: "Sora";
+  padding: 20px;
+  background-color: white;
+  border-radius: 22px;
+  align-items: center;
+  font-size: 1.3rem;
+  box-shadow: 0 9px 9px rgba(0, 0, 0, 0.05);
+  transition: 0.2s ease-in-out;
+}
+
+.home-card img {
+  width: 100%;
+  max-width: 100px;
+  object-fit: contain;
+}
+
+.home-card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-card ul li {
+  align-content: space-between;
+}
+
+.icon {
+  height: 50px;
+}
+
+/* Hover animation (Code used from Assignment 4) */
+.home-card:hover {
+  box-shadow: 0 18px 22px rgba(0, 0, 0, 0.3);
+  transform: translateY(-5px);
+}
+
+.home-card h1 {
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.home-card h2 {
+  font-weight: 555;
+  flex-shrink: 0;
+}
+
+.card-info {
+  margin-top: 25px;
+  margin-bottom: 10px;
+}
+.home-card a {
+  margin-top: auto;
+  text-decoration: none;
+  color: var(--sky-blue);
+  transition: 0.3s ease;
+}
+
+.home-card a::after {
+  content: "→";
+  vertical-align: middle;
+  font-size: 2.2rem;
+  display: inline-block;
+  transition: 0.3s ease;
+}
+
+.home-card a:hover,
+.home-card a:hover::after {
+  color: palevioletred;
+}
+
+.home-card a:hover::after {
+  transform: translateX(11px);
+}
+
+/* ---------------------------------------------------------------------------------------------------- */
+/* [About Page] */
+/* ---------------------------------------------------------------------------------------------------- */
+
+#about-page {
+  min-width: 1111px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-areas:
+    "intro intro intro"
+    "facts facts sidebar"
+    "weather weather sidebar";
+}
+
+.intro {
+  grid-area: intro;
+}
+.basic-info {
+  grid-area: facts;
+}
+#about-sidebar {
+  grid-area: sidebar;
+}
+#weather {
+  grid-area: weather;
+}
+
+.intro img {
+  max-width: 222px;
+  background-color: white;
+  padding: 22px;
+}
+
+.intro p {
+  font-size: 1.7rem;
+}
+
+#intro-text {
+  text-align: justify;
+  max-width: 888px;
+  min-width: 555px;
+}
+
+.intro {
+  margin-top: 11px;
+  display: flex;
+  justify-content: center;
+  min-width: 350px;
+  gap: 55px;
+  padding: 44px;
+  border-bottom: 2px solid black;
+}
+
+#basic-info-container {
+  display: grid;
+  padding: 25px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 50px;
+}
+
+.basic-info {
+  margin-top: 44px;
+  margin-right: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 33px;
+  padding: 11px;
+}
+
+.basic-info h2,
+#weather h2 {
+  font-size: 3.3rem;
+  font-weight: 400;
+}
+
+#weather h2 {
+  margin-bottom: 20px;
+}
+
+.about-card {
+  padding: 22px;
+  background-color: white;
+  border: 1px solid blue;
+  border-radius: 22px;
+}
+
+.about-card h3 {
+  font-size: 2.5rem;
+  font-weight: 333;
+}
+
+.about-card p {
+  font-size: 1.33rem;
+  color: rgb(94, 102, 110);
+}
+
+#about-sidebar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--stone);
+  padding: 20px;
+}
+
+#about-sidebar h2 {
+  font-size: 2rem;
+  text-align: center;
+  padding-bottom: 22px;
+  font-weight: 500;
+}
+
+#clock {
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+}
+
+#clock h3 {
+  font-size: 3.33rem;
+  font-weight: 444;
+  color: blue;
+}
+
+#clock p {
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+#weather {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#weather-wrapper {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#weather-container {
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.weather-card {
+  padding: 22px;
+}
+
+.weather-card h4 {
+  font-size: 2rem;
+  font-weight: 333;
+}
+
+.weather-card span {
+  font-size: 3rem;
+  font-weight: 333;
+}
+
+/* ---------------------------------------------------------------------------------------------------- */
+/* [Experience Page] */
+/* ---------------------------------------------------------------------------------------------------- */
+.spacer {
+  margin-top: 90px;
+}
+
+#experience-page {
+  min-width: 700px;
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+}
+
+#education,
+#experience,
+#skills {
+  scroll-margin-top: 120px;
+}
+
+#experience-banner {
+  margin-bottom: 50px;
+}
+
+#experience-intro {
+  text-align: center;
+  margin-top: 11px;
+  justify-content: center;
+  align-items: center;
+  min-width: 350px;
+  padding: 22px;
+  border-bottom: 2px solid black;
+}
+
+#experience-intro p {
+  font-size: 2rem;
+}
+
+#experience-navi-list {
+  padding: 25px;
+  font-size: 2rem;
+  display: flex;
+  list-style: none;
+  justify-content: center;
+  gap: 11%;
+}
+
+#experience-navi-list a {
+  text-decoration: none;
+  color: var(--pastel-blue);
+}
+
+#experience-navi-list a::after {
+  content: "⌄";
+  vertical-align: middle;
+  font-size: 2.2rem;
+  display: inline-block;
+  transition: 0.4s ease;
+  margin-left: 11px;
+}
+
+#experience-navi-list a:hover,
+.home-card a:hover::after {
+  color: palevioletred;
+}
+
+#experience-navi-list a:hover::after {
+  transform: translateY(11px);
+}
+
+#experience-page h2 {
+  text-align: center;
+  font-size: 3.7rem;
+  font-weight: 444;
+  padding: 30px;
+}
+
+.experience-card-container {
+  display: flex;
+  flex-direction: column;
+  margin-left: 4%;
+  margin-right: 4%;
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+  margin-top: 25px;
+}
+
+.experience-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Sora";
+  padding: 30px;
+  background-color: white;
+  border-radius: 22px;
+  font-size: 1.3rem;
+}
+
+.exp-card-info h3 {
+  font-weight: 444;
+  font-size: 1.7rem;
+  margin-bottom: 5px;
+}
+
+.exp-card-info p {
+  color: slategray;
+}
+
+#education {
+  margin-bottom: 33px;
+}
+
+#second-education h3::after {
+  content: "Currently Enrolled";
+  font-size: 1rem;
+  position: relative;
+  top: -2px;
+  padding: 4.44px;
+  margin-left: 10px;
+  background-color: var(--muted-blue);
+  border-radius: 7px;
+}
+
+.duty-list {
+  margin-top: 5px;
+  list-style: circle;
+}
+
+.duty-list li {
+  padding: 7px;
+}
+
+#equipment-card h3 {
+  font-size: 2rem;
+  font-weight: 333;
+}
+
+#equipment-card p {
+  font-size: 1.5rem;
+}
+
+#equipment-container {
+  padding: 22px;
+  display: grid;
+  width: auto;
+  grid-template-columns: repeat(3, minmax(275px, 1fr));
+  gap: 25px;
+}
+
+#equipment-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.equipment-entry {
+  text-align: center;
+  padding: 12px;
+  border-radius: 5px;
+  background-color: var(--muted-blue);
+}
+
+.equipment-entry p {
+  color: black;
+}
+
+#skills {
+  margin-bottom: 50px;
+}
+
+/* ---------------------------------------------------------------------------------------------------- */
+/* [Demo Page]
+/* ---------------------------------------------------------------------------------------------------- */
+#demo-page {
+  min-width: 500px;
+}
+
+#title-demo {
+  display: flex;
+  min-width: 500px;
+  flex-shrink: 0;
+  flex-direction: column;
+}
+
+#star-heading1 {
+  padding: 22px;
+  font-size: 4rem;
+  font-weight: 400;
+  color: white;
+  text-align: center;
+}
+
+#star-heading2 {
+  padding: 11px;
+  font-size: 3rem;
+  font-weight: 200;
+  color: white;
+  text-align: center;
+}
+
+#star-anchor {
+  color: white;
+  text-align: center;
+  font-weight: 150;
+  font-size: 2rem;
+  text-decoration: none;
+  transition: 0.35s ease-in-out;
+}
+
+#star-anchor:hover {
+  text-decoration: underline;
+}
+
+#star-anchor::after {
+  display: inline-block;
+  content: "→";
+  transition: 0.2s ease-in-out;
+}
+
+#star-anchor:hover::after {
+  transform: translateX(11px);
+}
+
+#demo-sky {
+  position: fixed;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(to bottom, #131d47 0%, #763584 85%, #ef6856 100%);
+}
+
+.star {
+  fill: whitesmoke;
+  will-change: opacity, filter;
+  animation: twinkle var(--twinkle) ease-in-out infinite;
+  animation-delay: var(--wait);
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.1;
+    filter: brightness(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    filter: brightness(1.5);
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------------- */
+/* [Contact Page] Contact Form Style */
+/* ---------------------------------------------------------------------------------------------------- */
+
+#contact-heading {
+  padding: 22px;
+  text-align: center;
+}
+
+.info-form {
+  margin: 2rem;
+  display: grid;
+  flex-direction: column;
+  font-size: 1.5rem;
+  gap: 25px;
+  grid-template-columns: repeat(2, minmax(111px, 1fr));
+  grid-template-areas:
+    "first last"
+    "email email"
+    "textent textent"
+    "button button";
+}
+
+.first-name-entry {
+  grid-area: first;
+}
+.last-name-entry {
+  grid-area: last;
+}
+.email-entry {
+  grid-area: email;
+}
+.text-entry {
+  grid-area: textent;
+}
+.submit {
+  grid-area: button;
+}
+
+.info-form input {
+  padding: 10px;
+  border-radius: 11px;
+  border: 1px solid var(--sky-blue);
+  font-size: 2rem;
+  width: 100%;
+}
+
+.info-form textarea {
+  width: 100%;
+  padding: 11px;
+  height: 120px;
+  border-radius: 11px;
+  border: 1px solid var(--sky-blue);
+  font-size: 1.2rem;
+}
+
+.error {
+  color: #e91515;
+  font-size: 1.11rem;
+}
+
+.submit-button {
+  width: 100%;
+  height: 50px;
+  background-color: var(--sky-blue);
+  border-radius: 15px;
+  border: 1px solid white;
+  font-size: 2rem;
+  color: whitesmoke;
+}
+
+.submit-button:hover {
+  border: 1.5px groove blue;
+}
+
+.submit-button:active {
+  border: 4px groove lightblue;
+}
